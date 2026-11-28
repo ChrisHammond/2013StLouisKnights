@@ -1,3 +1,4 @@
+import floridaStore from '../../data/florida-tournament.json';
 import store from '../../data/schedule.json';
 import crossbarStore from '../../data/crossbar.json';
 import tournamentStore from '../../data/tournaments.json';
@@ -12,5 +13,7 @@ export const schedule = validateSchedule(
 export const crossbar = crossbarSnapshotSchema.parse(crossbarStore.snapshots.at(-1));
 export const crossbarStatus = crossbarStore;
 export const tournament = tournamentSchema.parse(tournamentStore);
-export const games = mergeTournament(mergeCrossbar(schedule.games, crossbar), tournament);
+const { fixtures: _fixtures, ...floridaSchedule } = floridaStore;
+export const floridaTournament = tournamentSchema.parse(floridaSchedule);
+export const games = mergeTournament(mergeTournament(mergeCrossbar(schedule.games, crossbar), tournament), floridaTournament);
 export const scheduleStatus = store;

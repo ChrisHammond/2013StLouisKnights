@@ -11,7 +11,7 @@ export const tournamentSchema = z
       .array(
         z
           .object({
-            id: z.string().startsWith('ccm-world-2026-'),
+            id: z.string().regex(/^ccm-(?:world|florida)-2026-/),
             gameNumber: z.string().min(1),
             date: z.iso.date(),
             startsAt: z.iso.datetime(),

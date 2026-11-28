@@ -40,3 +40,16 @@ test('confirmed games replace matching day blocks but retain an unassigned Sunda
   invalid.games[0].startsAt = '2026-11-07T15:00:00.000Z';
   assert.throws(() => tournamentSchema.parse(invalid));
 });
+import florida from '../data/florida-tournament.json';
+test('Florida confirmed pool games use Eastern time and leave playoff assignments unassigned', () => {
+  const { fixtures, ...schedule } = florida;
+  const games = mergeTournament(mergeTournament([], store), schedule);
+  const pool = games.filter(g => g.id.startsWith('ccm-florida-'));
+  assert.equal(pool.length, 3);
+  assert.equal(pool[0].startsAt, '2026-12-11T13:15:00.000Z');
+  assert.equal(pool[0].homeTeamId, 'st-louis-knights');
+  assert.equal(pool[1].awayTeamId, 'st-louis-knights');
+  assert.equal(pool[2].startsAt, '2026-12-12T17:30:00.000Z');
+  assert.equal(fixtures.filter(g => g.round !== 'Pool').length, 4);
+  assert.equal(games.filter(g=>g.id.startsWith('ccm-world-')).length, store.games.length);
+});

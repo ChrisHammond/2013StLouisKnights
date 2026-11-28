@@ -65,3 +65,7 @@ September 20 evening check: game 2951521, Hawks at Winnetka, officially FINAL 1â
 ## CCM opponent MHR values
 
 Tournament game cards display verified opponent ratings and ranks from data/tournament-ratings.json. Observations preserve season, source team identity, category (USA 13U - All), edition date, collection time and attribution. New editions append observations; never replace history or substitute another age group. October 21 ratings for Alabama Thunder and Santa Clarita Flyers were verified from the public indexed MHR listing. St. Jude remains unavailable because its 2013 team identity could not be verified. These national ranks are separate from official CSDHL standings. Recheck tournament opponents alongside weekly MHR maintenance before the event.
+
+## CCM Florida Winter Cup Â· 2013 Ribcor
+
+data/florida-tournament.json records the official division 1064 schedule collected November 28, 2026. Three assigned Knights pool games merge into native schedules; seed-only playoff games remain on the tournament page until assignments are verified. Source display times are venue-local Eastern Standard Time and normalized to UTC. The tournament page displays Eastern time; regular schedules use Central. Sabres is retained exactly as published, without assuming a club identity. The Chicago archive and its data remain independent.

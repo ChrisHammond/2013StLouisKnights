@@ -1,59 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const eventUrl = 'https://my.200x85.com/events/53e87131-b326-4c73-a4e9-e0a17d7a40a2';
-const organizerUrl = 'https://200x85.com/ccm-florida-winter-cup/';
+import florida from '../../data/florida-tournament.json';
+const base = 'https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0';
+const knights = florida.fixtures.filter(g => [g.home, g.away].includes('St. Louis Knights'));
+const teams = ['St. Louis Knights', 'NH Avalanche 2013 Elite', 'Hampton Roads Whalers', 'Texas Tigers', 'Wilmette Jr Trevians', 'Sabres'];
+const time = (g: {date: string; time: string}) => new Intl.DateTimeFormat('en-US', {hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).format(new Date(`${g.date}T${g.time}:00-05:00`));
+const day = (date: string) => new Intl.DateTimeFormat('en-US', {weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
 ---
-
-<Layout
-  title="Tournament · CCM Florida Winter Cup"
-  description="Follow the 2013 St. Louis Knights at the CCM Florida Winter Cup in Clearwater, December 11–13, 2026."
->
+<Layout title="Tournament · CCM Florida Winter Cup" description="Knights pool games, 2013 Ribcor division schedule, playoff slots and Ellenton rink information for December 11–13, 2026.">
   <div class="page-heading">
-    <div>
-      <span class="eyebrow">TOURNAMENT CENTRAL · DECEMBER 11–13, 2026</span>
-      <h1>CCM Florida Winter Cup</h1>
-      <p>Clearwater, Florida · 2013 age group</p>
-    </div>
-    <span class="season-chip">UPCOMING</span>
+    <div><span class="eyebrow">TOURNAMENT CENTRAL · DECEMBER 11–13, 2026</span><h1>CCM Florida Winter Cup</h1><p>2013 Ribcor · Ellenton, Florida · 6 teams</p></div>
+    <span class="season-chip">SCHEDULE PUBLISHED</span>
   </div>
-
   <section class="knights-banner" aria-label="Tournament overview">
-    <div class="banner-identity">
-      <img src="/knights-logo.png" width="100" height="116" alt="St. Louis Knights crest" />
-      <div>
-        <span class="eyebrow">ST. LOUIS KNIGHTS</span>
-        <h2>Next stop: Clearwater</h2>
-        <p>Friday, December 11 through Sunday, December 13.</p>
-        <a href={eventUrl}>Official Clearwater event ↗</a>
-      </div>
-    </div>
+    <div class="banner-identity"><img src="/knights-logo.png" width="100" height="116" alt="St. Louis Knights crest" /><div><span class="eyebrow">ST. LOUIS KNIGHTS</span><h2>Three pool games. One Florida weekend.</h2><p>All published 2013 Ribcor games are at Ellenton Ice and Sports Complex.</p><a href={florida.sourceUrl}>Official 2013 Ribcor schedule ↗</a></div></div>
   </section>
-
-  <section class="panel tournament-panel" aria-labelledby="florida-schedule">
-    <span class="eyebrow">GAMES &amp; RINKS</span>
-    <h2 id="florida-schedule">Knights schedule</h2>
-    <p>
-      Game times, opponents, and rink assignments are pending the official schedule. Times will be listed in
-      Eastern time.
-    </p>
-    <a href={organizerUrl}>Tournament details from 200x85 ↗</a>
+  <nav class="tournament-links" aria-label="Tournament sections"><a href="#knights-schedule">Knights games</a><a href="#bracket">Playoffs</a><a href="#division-schedule">Full division</a><a href="#rink">Rink & directions</a><a href={`${base}/standings?division=1064`}>Official standings ↗</a></nav>
+  <section class="tournament-section" id="knights-schedule">
+    <span class="eyebrow">CONFIRMED POOL GAMES</span><h2>Knights schedule</h2><p>All times below are local <strong>Eastern Standard Time (EST)</strong>, one hour ahead of St. Louis.</p>
+    <div class="fixture-grid">{knights.map(g => <article class="panel fixture"><span class="eyebrow">{day(g.date)} · GAME {g.number}</span><h3>{time(g)} <small>EST</small></h3><p class="opponent">{g.home === 'St. Louis Knights' ? 'vs.' : 'at'} {g.home === 'St. Louis Knights' ? g.away : g.home}</p><p>Knights listed as {g.home === 'St. Louis Knights' ? 'home' : 'visitor'}<br/>Ellenton · {g.rink} rink</p><a href={g.sourceUrl}>Official game details ↗</a></article>)}</div>
   </section>
-
-  <section class="panel tournament-panel" id="bracket" aria-labelledby="past-tournaments">
-    <span class="eyebrow">PAST TOURNAMENT · NOVEMBER 6–8, 2026</span>
-    <h2 id="past-tournaments">CCM World Invite Chicago</h2>
-    <p>Revisit the Knights’ game results, photos, and the completed 2013 Ribcor championship bracket.</p>
-    <a href="/tournament/chicago/">Open the Chicago tournament page →</a>
-    <p>
-      <a href="/tournament/chicago/#bracket">Jump to the Chicago bracket →</a>
-    </p>
+  <section class="panel tournament-panel" id="bracket"><span class="eyebrow">AFTER POOL PLAY</span><h2>2013 Ribcor playoffs</h2><p>The organizer lists the following seed-based games. The Knights have no assigned playoff slot yet.</p>
+    <div class="playoff-grid">{florida.fixtures.filter(g => g.round !== 'Pool').map(g => <article class="playoff"><span class="eyebrow">{g.round} · GAME {g.number}</span><h3>{g.home} vs. {g.away}</h3><p>{day(g.date)} · {time(g)} EST<br/>Ellenton · {g.rink}</p><a href={g.sourceUrl}>Official game ↗</a></article>)}</div>
+    <p class="source-note">The final's participants remain labeled “Winner of Game” by the official source. Assignments will follow verified standings and organizer updates.</p>
   </section>
+  <section class="tournament-section" id="division-schedule"><span class="eyebrow">ALL 13 PUBLISHED GAMES</span><h2>Full 2013 Ribcor schedule</h2><p>Home team appears first. All games are scheduled; no results have been published.</p><div class="table-scroll"><table><thead><tr><th>Game</th><th>Date · EST</th><th>Home</th><th>Visitor</th><th>Rink</th><th>Round</th></tr></thead><tbody>{florida.fixtures.map(g => <tr class:list={{'knights-row':[g.home,g.away].includes('St. Louis Knights')}}><td><a href={g.sourceUrl}>#{g.number} ↗</a></td><td>{day(g.date)}<br/>{time(g)}</td><td>{g.home}</td><td>{g.away}</td><td>{g.rink}</td><td>{g.round}</td></tr>)}</tbody></table></div></section>
+  <div class="details-grid"><section class="panel tournament-panel" id="rink"><span class="eyebrow">ONE COMPLEX · TWO RINKS</span><h2>Ellenton Ice and Sports Complex</h2><p>5309 29th Street East<br/>Ellenton, FL 34222</p><p>Friday morning: South rink.<br/>Friday afternoon and Saturday pool game: North rink.</p><a href="https://www.google.com/maps/dir/?api=1&destination=Ellenton+Ice+and+Sports+Complex+5309+29th+Street+East+Ellenton+FL+34222">Get rink directions ↗</a><p><a href={`${base}/venues/4f7722a5-07ba-4d06-9f56-7f7f344bdbb8`}>Official venue & schedule ↗</a></p></section>
+  <section class="panel tournament-panel"><span class="eyebrow">THE FIELD</span><h2>2013 Ribcor teams</h2><ul>{teams.map(t => <li>{t}</li>)}</ul><p>Team names follow the organizer's published division list.</p></section></div>
+  <section class="panel tournament-panel"><h2>Follow the weekend</h2><p>Results and verified Knights photo galleries and replays will appear as they are published.</p><a href="/media/">Knights photos & videos →</a><p class="source-note">Source: 200x85 · Schedule checked {new Date(florida.collectedAt).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'long',day:'numeric',year:'numeric'})}. Exact source publication time was not provided. Recheck the official schedule for changes.</p><a href="https://200x85.com/ccm-florida-winter-cup/">Tournament details & rules ↗</a></section>
+  <section class="panel tournament-panel"><span class="eyebrow">PAST TOURNAMENT · NOVEMBER 6–8</span><h2>CCM World Invite Chicago</h2><p>Revisit game results, photos and the completed 2013 Ribcor bracket.</p><a href="/tournament/chicago/">Open Chicago archive →</a> <a href="/tournament/chicago/#bracket">Chicago bracket →</a></section>
 </Layout>
-
 <style>
-  .tournament-panel {
-    padding: 1.5rem;
-    margin-block: 1.5rem;
-  }
+  .tournament-links{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;margin:1.5rem 0}.tournament-section{margin:2.5rem 0}.fixture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.fixture{padding:1.5rem;border-top:4px solid var(--red,#b72026)}.fixture h3{font-size:2rem;margin:.7rem 0}.fixture small{font-size:.85rem}.opponent{font-weight:750;font-size:1.15rem}.tournament-panel{padding:1.5rem;margin:1.5rem 0}.playoff-grid,.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.playoff{padding:1rem;border:1px solid #ddd;border-radius:.6rem}.playoff h3{margin:.6rem 0}.source-note{font-size:.9rem;color:var(--muted,#59616d)}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.8rem;text-align:left;border-bottom:1px solid #ddd}.knights-row{background:rgba(181,31,41,.07);font-weight:650}section{scroll-margin-top:1rem}@media(max-width:760px){.fixture-grid,.playoff-grid,.details-grid{grid-template-columns:1fr}.fixture h3{font-size:1.7rem}th,td{padding:.65rem}table{min-width:680px}}
 </style>

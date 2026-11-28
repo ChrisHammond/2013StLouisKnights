@@ -39,7 +39,7 @@ export function validateResults(input: unknown) {
     if (
       result.sourceUrl !==
       (moHockeySource ??
-        (game.tournament ? tournamentResultsSource : null) ??
+        (game.id.startsWith('ccm-florida-') ? game.tournament?.sourceUrl : game.tournament ? tournamentResultsSource : null) ??
         `https://gamesheetstats.com/seasons/15220/games/${game.id}?tab=box-score`)
     )
       throw new Error('Result must reference its official results source');

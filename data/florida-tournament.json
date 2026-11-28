@@ -1,0 +1,171 @@
+{
+  "season": "2026-27",
+  "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/divisions/4073e6e2-16d6-4f5a-8ffd-c07c31b88126?division=1064",
+  "sourcePublishedAt": null,
+  "collectedAt": "2026-11-28T16:20:38.385Z",
+  "label": "CCM Florida Winter Cup · 2013 Ribcor",
+  "games": [
+    {
+      "id": "ccm-florida-2026-3",
+      "gameNumber": "3",
+      "date": "2026-12-11",
+      "startsAt": "2026-12-11T13:15:00.000Z",
+      "opponent": "NH Avalanche 2013 Elite",
+      "side": "home",
+      "venue": "Ellenton Ice and Sports Complex / South",
+      "bracketUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/a6e25512-0612-485c-b7af-68d5ba6a5210/show"
+    },
+    {
+      "id": "ccm-florida-2026-4",
+      "gameNumber": "4",
+      "date": "2026-12-11",
+      "startsAt": "2026-12-11T19:00:00.000Z",
+      "opponent": "Hampton Roads Whalers",
+      "side": "away",
+      "venue": "Ellenton Ice and Sports Complex / North",
+      "bracketUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/5f793d51-70a2-436b-b870-dea1c5085df2/show"
+    },
+    {
+      "id": "ccm-florida-2026-7",
+      "gameNumber": "7",
+      "date": "2026-12-12",
+      "startsAt": "2026-12-12T17:30:00.000Z",
+      "opponent": "Texas Tigers",
+      "side": "home",
+      "venue": "Ellenton Ice and Sports Complex / North",
+      "bracketUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/2d416119-cd91-4f12-ad47-393d9de71c82/show"
+    }
+  ],
+  "fixtures": [
+    {
+      "number": "1",
+      "date": "2026-12-11",
+      "time": "08:00",
+      "home": "Wilmette Jr Trevians",
+      "away": "Hampton Roads Whalers",
+      "rink": "North",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/32b2479b-7883-417d-ba21-b60d0f6d3ef5/show"
+    },
+    {
+      "number": "3",
+      "date": "2026-12-11",
+      "time": "08:15",
+      "home": "St. Louis Knights",
+      "away": "NH Avalanche 2013 Elite",
+      "rink": "South",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/a6e25512-0612-485c-b7af-68d5ba6a5210/show"
+    },
+    {
+      "number": "2",
+      "date": "2026-12-11",
+      "time": "09:30",
+      "home": "Sabres",
+      "away": "Texas Tigers",
+      "rink": "North",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/b9153a35-040a-47fc-9e87-a88b45c4c02f/show"
+    },
+    {
+      "number": "4",
+      "date": "2026-12-11",
+      "time": "14:00",
+      "home": "Hampton Roads Whalers",
+      "away": "St. Louis Knights",
+      "rink": "North",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/5f793d51-70a2-436b-b870-dea1c5085df2/show"
+    },
+    {
+      "number": "5",
+      "date": "2026-12-11",
+      "time": "14:15",
+      "home": "Texas Tigers",
+      "away": "Wilmette Jr Trevians",
+      "rink": "South",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/1a5e7a2d-85ec-4195-ab63-bab5e71ffa75/show"
+    },
+    {
+      "number": "6",
+      "date": "2026-12-11",
+      "time": "15:45",
+      "home": "NH Avalanche 2013 Elite",
+      "away": "Sabres",
+      "rink": "South",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/428a4ba7-949a-48cd-8df4-cbcc934b1609/show"
+    },
+    {
+      "number": "8",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "home": "Sabres",
+      "away": "Hampton Roads Whalers",
+      "rink": "South",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/38196e8c-ff47-4660-92c7-d7f2a4b5aa0a/show"
+    },
+    {
+      "number": "7",
+      "date": "2026-12-12",
+      "time": "12:30",
+      "home": "St. Louis Knights",
+      "away": "Texas Tigers",
+      "rink": "North",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/2d416119-cd91-4f12-ad47-393d9de71c82/show"
+    },
+    {
+      "number": "9",
+      "date": "2026-12-12",
+      "time": "13:25",
+      "home": "Wilmette Jr Trevians",
+      "away": "NH Avalanche 2013 Elite",
+      "rink": "South",
+      "round": "Pool",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/6199edf7-4d3a-4ae1-b5a8-4d9c26c5dfdb/show"
+    },
+    {
+      "number": "11",
+      "date": "2026-12-12",
+      "time": "17:40",
+      "home": "Seed 2",
+      "away": "Seed 3",
+      "rink": "South",
+      "round": "Quarter-final",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/1e507be1-d27c-48f9-a745-3719a04ff08d/show"
+    },
+    {
+      "number": "10",
+      "date": "2026-12-12",
+      "time": "18:30",
+      "home": "Seed 1",
+      "away": "Seed 4",
+      "rink": "North",
+      "round": "Quarter-final",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/34561e76-db98-4889-9d6b-96a08f09a51e/show"
+    },
+    {
+      "number": "12",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "home": "Seed 5",
+      "away": "Seed 6",
+      "rink": "South",
+      "round": "Consolation",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/729dcb02-aa34-4d35-848a-83882a754d98/show"
+    },
+    {
+      "number": "13",
+      "date": "2026-12-13",
+      "time": "09:45",
+      "home": "Winner of Game",
+      "away": "Winner of Game",
+      "rink": "South",
+      "round": "Final",
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/84084877-2060-4ef5-ab70-1027fbe1aecb/show"
+    }
+  ]
+}
