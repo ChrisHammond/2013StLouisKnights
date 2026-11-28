@@ -1,0 +1,13 @@
+{
+  "season": "2026-27",
+  "releaseDate": "2026-11-25",
+  "attribution": "MYHockey Rankings",
+  "teams": [
+    { "team": "St. Louis Knights", "sourceTeam": "St. Louis Knights 13U AA", "rating": 82.07, "sourceUrl": "https://www.myhockeyrankings.com/team-info?y=2026&t=2035" },
+    { "team": "NH Avalanche 2013 Elite", "sourceTeam": "New Hampshire Avalanche (Elite) 13U AAA", "rating": 81.18, "sourceUrl": "https://www.myhockeyrankings.com/team-info?y=2026&t=1338" },
+    { "team": "Hampton Roads Whalers", "sourceTeam": null, "rating": null, "sourceUrl": null },
+    { "team": "Texas Tigers", "sourceTeam": "Texas Tigers 14U A", "rating": 80.03, "sourceUrl": "https://www.myhockeyrankings.com/team-info?y=2026&t=2683", "identitySourceUrl": "https://www.texastigershockey.com/team/263906/calendar" },
+    { "team": "Wilmette Jr Trevians", "sourceTeam": "Wilmette Jr. Trevians (CSDHL) 13U AA", "rating": 82.78, "sourceUrl": "https://www.myhockeyrankings.com/team-info?y=2026&t=3579" },
+    { "team": "Sabres", "sourceTeam": null, "rating": null, "sourceUrl": null }
+  ]
+}
