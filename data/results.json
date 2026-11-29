@@ -1161,6 +1161,19 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952353?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-11-27T14:25:08.482Z"
+    },
+    {
+      "gameId": "2952375",
+      "status": "final",
+      "awayTeamId": "st-louis-eagles",
+      "homeTeamId": "st-louis-knights",
+      "awayScore": 4,
+      "homeScore": 3,
+      "awayShots": 26,
+      "homeShots": 26,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952375?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-11-29T23:24:14.338Z"
     }
   ]
 }
