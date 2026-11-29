@@ -10,4 +10,4 @@ The index is curated, not automatically discovered. Add newly published gallery 
 
 The November directory loads its gallery list dynamically. An HTTP 200 response without a gallery link in the initial HTML does not establish that the gallery is absent. Use the rendered browser gallery list and verify its dated opponent link before recording a missing-media check.
 
-November 29: Added the November 28 Eagles game (2952375). The published gallery title and URL say 11-29-2026, while the rendered photo captions explicitly identify Knights versus Eagles on 11-28-2026 at Maryville UHC. The mapping follows the photo captions and scheduled game date; preserve the published gallery URL.
+November 29: Added the November 28 Eagles game (2952375). The published gallery title and URL say 11-29-2026, while the rendered photo captions explicitly identify Knights versus Eagles on 11-28-2026 at Maryville UHC. The mapping follows the photo captions and scheduled game date. The owner subsequently corrected the gallery title and URL to 11-28-2026; the portal now uses that verified corrected URL.
