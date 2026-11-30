@@ -69,3 +69,7 @@ Tournament game cards display verified opponent ratings and ranks from data/tour
 ## CCM Florida Winter Cup · 2013 Ribcor
 
 data/florida-tournament.json records the official division 1064 schedule collected November 28, 2026. Three assigned Knights pool games merge into native schedules; seed-only playoff games remain on the tournament page until assignments are verified. Source display times are venue-local Eastern Standard Time and normalized to UTC. The tournament page displays Eastern time; regular schedules use Central. Sabres is retained exactly as published, without assuming a club identity. The Chicago archive and its data remain independent.
+
+## Playoff race scenarios
+
+/playoffs/ uses official standings GP and the native league schedule to derive remaining games and maximum points. Tournament/Crossbar additions do not count. The interactive Knights finish requires a complete set of unscored league games matching the official remaining count; otherwise it pauses. Each selected result awards points to both clubs, distinguishing regulation and overtime outcomes. Rival ceilings are independent conservative bounds, not a simultaneous feasible finish or probability. Five strictly lower rival ceilings establish a sufficient top-eight guarantee in a 13-team division; eight strictly higher floors establish exclusion. Tied totals remain unresolved. The published CSDHL handbook was reviewed November 29; its season dates are older, and top-eight qualification was also supplied by the owner. No simulation or tiebreaker solver is included.

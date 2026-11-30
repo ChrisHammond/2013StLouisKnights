@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { standings, teamMap } from '../lib/data';
+import { schedule } from '../lib/schedule-data';
+import { results } from '../lib/results';
+import { raceRows, outcomes } from '../lib/playoffs';
+const rows = raceRows(standings?.rows ?? [], schedule.games);
+const own = rows.find(r => r.teamId === 'st-louis-knights')!;
+const cutoff = rows.find(r => r.position === 8);
+const remaining = schedule.games.filter(g => g.kind === 'league' && g.status === 'scheduled' && [g.homeTeamId,g.awayTeamId].includes(own.teamId) && results.get(g.id)?.status !== 'final').sort((a,b) => (a.startsAt ?? a.date).localeCompare(b.startsAt ?? b.date));
+const ready = remaining.length === own.remaining;
+const name = (id: string) => teamMap.get(id)?.name ?? id;
+const date = (s: string) => new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const contenders = new Set(rows.filter(r => r.position >= 7 && r.max >= own.points).map(r=>r.teamId));
+const watch = schedule.games.filter(g => g.kind === 'league' && g.status === 'scheduled' && g.startsAt && g.startsAt > standings!.collectedAt && results.get(g.id)?.status !== 'final' && ![g.homeTeamId,g.awayTeamId].includes(own.teamId) && [g.homeTeamId,g.awayTeamId].some(id=>contenders.has(id))).sort((a,b)=>a.startsAt!.localeCompare(b.startsAt!)).slice(0,8);
+const payload = JSON.stringify({rows,games:remaining,names:Object.fromEntries([...teamMap].map(([id,t])=>[id,t.name]))});
+---
+<Layout title="Playoff race" description="Knights top-eight playoff race, remaining league games and interactive points scenarios.">
+  <div class="page-heading"><div><span class="eyebrow">CSDHL 13U · TOP EIGHT ADVANCE</span><h1>The road to the playoffs.</h1><p>Choose a Knights finish. See what the field would need to do.</p></div></div>
+  <div class="race-summary"><section class="panel"><span class="eyebrow">KNIGHTS NOW</span><h2>{own.position}th · {own.points} points</h2><p>{own.gp} played · {own.remaining} remaining · {own.max} maximum points</p></section><section class="panel"><span class="eyebrow">CURRENT EIGHTH PLACE</span><h2>{cutoff?.points} points</h2><p>{cutoff && name(cutoff.teamId)} · {cutoff?.remaining} games remaining.<br/>Today's cutoff is not the final qualification target.</p></section></div>
+  <section class="panel"><h2>What the Knights can control</h2><p>Wins earn 2 points, ties and overtime losses earn 1, and regulation losses earn 0. A regulation win also denies the opponent any points; an overtime win gives them 1.</p><p>Winning the remaining {own.remaining} games would bring the Knights to {own.max} points. There is no fixed win total that this page can yet call a guaranteed berth. To finish in the top eight of this 13-team division, the Knights need at least five teams behind them.</p></section>
+  <section class="panel" id="scenarios"><h2>Build a Knights finish</h2><p>These are hypothetical results, not predictions. Every game starts unselected. Complete all {remaining.length} choices to evaluate a finish.</p>
+    {!ready && <p role="status">The schedule and official games-played counts need reconciliation. Scenario calculations are paused.</p>}
+    <form id="finish-form"><div class="game-choices">{remaining.map(g => <label>{date(g.date)} · {g.homeTeamId===own.teamId?'vs.':'at'} {name(g.homeTeamId===own.teamId?g.awayTeamId:g.homeTeamId)}<select name={g.id} disabled={!ready}><option value="">Choose outcome</option>{Object.entries(outcomes).map(([key,o])=><option value={key}>{o.label}</option>)}</select><a href={`https://gamesheetstats.com/seasons/15220/games/${g.id}`}>Official game ↗</a></label>)}</div><p><button type="button" data-fill="rw" disabled={!ready}>All regulation wins</button> <button type="button" data-fill="tie" disabled={!ready}>All ties</button> <button type="reset">Reset choices</button></p></form>
+    <noscript><p>Enable JavaScript to try outcomes. The race table below remains available.</p></noscript>
+    <div id="finish-summary" role="status" aria-live="polite">Choose every remaining game to see the Knights final points and rival limits.</div>
+    <div id="rival-limits" class="scroll"></div>
+  </section>
+  <section class="panel"><h2>Race for eighth</h2><p>Official order is preserved. Maximum points assumes two points from every remaining league game; teams cannot all reach their maxima together when they play one another.</p><div class="scroll"><table><thead><tr><th>Place</th><th>Team</th><th>GP</th><th>Points</th><th>Left</th><th>Max points</th></tr></thead><tbody>{rows.map(r=><tr class:list={{knights:r.teamId===own.teamId,cutoff:r.position===8}}><td>{r.position}</td><td><a href={`/teams/${r.teamId}/`}>{name(r.teamId)}</a></td><td>{r.gp}</td><td>{r.points}</td><td>{r.remaining}</td><td>{r.max}</td></tr>)}</tbody></table></div></section>
+  <section class="panel"><h2>Games to watch</h2><p>Next published games involving teams currently seventh or below. For a team chasing the Knights, a regulation loss keeps its points lower than a tie or overtime loss. When two chasing teams meet, neither can lose in regulation together; a tie shares two points, while overtime produces three total points.</p><ul>{watch.map(g=><li>{date(g.date)} · <a href={`https://gamesheetstats.com/seasons/15220/games/${g.id}`}>{name(g.awayTeamId)} at {name(g.homeTeamId)}</a></li>)}</ul><p>Prioritize the Knights' own games against Wilmette, Vipers and Winnetka: each result changes both teams' paths. The full field still matters, including teams above the Knights.</p></section>
+  <section class="panel"><h2>How to read these scenarios</h2><p>The rival limits show how many additional points each team can earn while finishing strictly below your chosen Knights total. At least five rivals must finish behind the Knights; you do not need every rival below them. Tied points require league tiebreakers and are not counted as safely behind.</p><p>A “guaranteed top eight” message appears only when at least five rivals cannot reach the Knights total, even at their individual ceilings. This is a sufficient, conservative check: failure to pass it does not prove the Knights need outside help. Rival head-to-head constraints could make the true guarantee easier. No odds, simulated finishes, or exact magic number are calculated.</p><p>Calculations assume the published league schedule is completed with the current points system and no administrative point changes. Cancelled games are excluded; postponed games remain in season totals. Tournament and non-league games do not count. Regular-season tiebreakers start with head-to-head points for two teams; multi-team ties use different procedures. Scores for hypothetical games are not supplied, so those tiebreakers are not resolved.</p><p>Standings collected {new Date(standings!.collectedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} Central. Schedule collected {new Date(schedule.collectedAt).toLocaleDateString('en-US',{timeZone:'America/Chicago'})}. This page updates when verified data is published; it is not live. The linked handbook includes older season dates; the top-eight format is also confirmed by the site owner.</p><p><a href={standings!.sourceUrl}>Official standings ↗</a> · <a href={schedule.sourceUrl}>Official schedule ↗</a> · <a href="https://www.csdhl.org/coaching-resources/csdhl-handbook/39128">League handbook & tiebreakers ↗</a></p></section>
+  <script type="application/json" id="race-data" set:html={payload.replaceAll('<','\\u003c')} />
+</Layout>
+<script>
+  import { scenario, type Outcome, type RaceRow } from '../lib/playoffs';
+  import type { Game } from '../lib/schedule';
+  const data = JSON.parse(document.querySelector('#race-data')!.textContent!) as {rows:RaceRow[]; games:Game[]; names:Record<string,string>};
+  const form = document.querySelector<HTMLFormElement>('#finish-form')!;
+  const summary = document.querySelector('#finish-summary')!;
+  const limits = document.querySelector('#rival-limits')!;
+  function render() {
+    const values = [...form.querySelectorAll('select')];
+    if (values.some(s=>!s.value) || values.some(s=>s.disabled)) { summary.textContent='Choose every remaining game to see the Knights final points and rival limits.'; limits.replaceChildren(); return; }
+    const picks = Object.fromEntries(values.map(s=>[s.name,s.value])) as Record<string,Outcome>;
+    const result=scenario(data.rows,data.games,picks);
+    summary.textContent=`Your finish: ${result.points} points (+${result.earned}). ${result.guaranteed?'Guaranteed top eight under these assumptions.':result.excluded?'Outside the top eight: at least eight rivals already finish strictly ahead in this scenario.':'Top-eight berth not guaranteed by this conservative check. Other results and possible tiebreakers still matter.'} ${result.below} rivals cannot reach your total; ${result.above} already finish strictly ahead.`;
+    const table=document.createElement('table'); const header=table.createTHead().insertRow();
+    ['Rival','Points after your picks','Other games left','Maximum','Additional points allowed to finish below Knights'].forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;header.append(th);});
+    const body=table.createTBody();
+    result.rivals.forEach(r=>{const tr=body.insertRow(); const cap=r.allowance<0?'Already tied or above':r.allowance>=r.left*2?'Any remaining results':`${r.allowance} or fewer (at ${r.allowance+1}, ties Knights)`;[data.names[r.teamId],r.floor,r.left,r.ceiling,cap].forEach(v=>{tr.insertCell().textContent=String(v);});});
+    limits.replaceChildren(table);
+  }
+  form.addEventListener('change',render);
+  form.addEventListener('reset',()=>setTimeout(render,0));
+  form.querySelectorAll<HTMLButtonElement>('[data-fill]').forEach(b=>b.addEventListener('click',()=>{form.querySelectorAll('select').forEach(s=>s.value=b.dataset.fill!);render();}));
+</script>
+<style>
+  .panel{padding:1.5rem;margin:1.2rem 0}.race-summary{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.race-summary .panel{margin-bottom:0}.game-choices{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.game-choices label{display:grid;gap:.5rem;padding:1rem;border:1px solid var(--line);border-radius:.5rem}.game-choices a{font-size:.85rem}select{padding:.7rem;font:inherit;width:100%;background:white;color:var(--ink);border:1px solid #777;border-radius:.3rem}button{padding:.6rem;margin:.2rem}#finish-summary{padding:1rem;background:#f5f5f3;font-weight:650}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.75rem;border-bottom:1px solid var(--line)}.knights{background:#f9e8eb;font-weight:700}.cutoff{border-bottom:3px solid var(--red)}li{margin:.65rem 0}@media(max-width:700px){.race-summary,.game-choices{grid-template-columns:1fr}table{min-width:540px}}
+</style>
