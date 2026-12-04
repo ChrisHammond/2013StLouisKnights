@@ -1707,6 +1707,6 @@
     }
   ],
   "lastSuccessfulCheck": "2026-12-03T12:34:07.814Z",
-  "lastAttemptAt": "2026-12-03T12:34:07.814Z",
-  "error": null
+  "lastAttemptAt": "2026-12-04T06:00:50.251Z",
+  "error": "Crossbar refresh failed. Last verified schedule retained."
 }

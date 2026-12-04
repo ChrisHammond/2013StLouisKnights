@@ -710,6 +710,85 @@
           "rank": null
         }
       ]
+    },
+    {
+      "season": "2026-27",
+      "division": "csdhl-13u",
+      "sourceUrl": "https://www.myhockeyrankings.com/division-info?d=202&y=2026",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-04T06:01:21.508Z",
+      "collectedAt": "2026-12-04T06:01:21.508Z",
+      "source": "myhockeyrankings",
+      "releaseDate": "2026-12-02",
+      "category": "CSDHL 13U AA (numeric ratings only; ranks not captured)",
+      "method": "browser-observation",
+      "rows": [
+        {
+          "teamId": "northern-express",
+          "rating": 84.95,
+          "rank": null
+        },
+        {
+          "teamId": "naperville-sabres",
+          "rating": 84.88,
+          "rank": null
+        },
+        {
+          "teamId": "vernon-hills-ice-dogs",
+          "rating": 84.45,
+          "rank": null
+        },
+        {
+          "teamId": "st-louis-sting",
+          "rating": 84,
+          "rank": null
+        },
+        {
+          "teamId": "st-louis-eagles",
+          "rating": 82.78,
+          "rank": null
+        },
+        {
+          "teamId": "wilmette-jr-trevians",
+          "rating": 82.72,
+          "rank": null
+        },
+        {
+          "teamId": "winnetka-warriors",
+          "rating": 82.39,
+          "rank": null
+        },
+        {
+          "teamId": "chicago-hawks",
+          "rating": 82.2,
+          "rank": null
+        },
+        {
+          "teamId": "st-louis-knights",
+          "rating": 82.11,
+          "rank": null
+        },
+        {
+          "teamId": "highland-park-falcons",
+          "rating": 81.67,
+          "rank": null
+        },
+        {
+          "teamId": "lake-county-vipers",
+          "rating": 81.65,
+          "rank": null
+        },
+        {
+          "teamId": "chicago-blues",
+          "rating": 81.18,
+          "rank": null
+        },
+        {
+          "teamId": "northwest-chargers",
+          "rating": 80.94,
+          "rank": null
+        }
+      ]
     }
   ]
 }
