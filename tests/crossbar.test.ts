@@ -37,6 +37,12 @@ test('Crossbar parsing preserves Central time, types, opponent labels and entiti
   assert.throws(() => parseCrossbar('login page', snapshot.collectedAt));
   assert.throws(() => parseCrossbar(fixture.replace('3:50 PM', 'unknown'), snapshot.collectedAt));
 });
+
+test('Crossbar explicit Eastern times convert independently of the host timezone', () => {
+  const html='2026-CS-REGULAR SEASON 2013 Knights<div class="box" style="margin-top:10px;"><h1>Dec</h1><h1>11</h1><h2>vs. NH Avalanche</h2><span class="small">(Tournament)<br></span><p><a>Ellenton</a></p><h3>8:15 AM ET</h3></div>';
+  assert.equal(parseCrossbar(html,'2026-12-04T12:00:00.000Z').entries[0].startsAt,'2026-12-11T13:15:00.000Z');
+  assert.throws(()=>parseCrossbar(html.replace('AM ET','AM PT'),'2026-12-04T12:00:00.000Z'));
+});
 test('35 Crossbar entries add 11 events, preserving 24 CSDHL games without duplicates', () => {
   const merged = mergeCrossbar(games, snapshot);
   assert.equal(merged.length, games.length + 11);

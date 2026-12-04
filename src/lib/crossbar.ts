@@ -80,10 +80,10 @@ export function parseCrossbar(html: string, collectedAt: string): CrossbarSnapsh
     if (!match) throw new Error('Unknown Crossbar matchup');
     const label = box.match(/<span class="small">\(([^<]+)\)<br><\/span>/)?.[1] ?? 'Other game';
     const time = clean(box.match(/<h3[^>]*>(.*?)<\/h3>/s)?.[1] ?? '');
-    const clock = time.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
+    const clock = time.match(/^(\d{1,2}):(\d{2}) (AM|PM)(?: (ET))?$/);
     if (!clock && time !== 'TBD') throw new Error('Unknown Crossbar time');
     const startsAt = clock
-      ? centralInstant(date, (Number(clock[1]) % 12) + (clock[3] === 'PM' ? 12 : 0), Number(clock[2]))
+      ? centralInstant(date, (Number(clock[1]) % 12) + (clock[3] === 'PM' ? 12 : 0), Number(clock[2]), clock[4] === 'ET' ? 'America/New_York' : 'America/Chicago')
       : null;
     const opponent = match[2];
     const side = match[1] === '@' ? ('away' as const) : ('home' as const);

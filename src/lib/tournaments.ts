@@ -39,12 +39,15 @@ export function mergeTournament(games: Game[], input: unknown): Game[] {
   const retained = games.filter((game) => {
     if (!game.crossbar?.placeholder) return true;
     if (dates.has(game.date) && /CCM|World/i.test(game.crossbar.opponent)) return false;
-    return !s.games.some(
+    const opponent = (name: string) => name.toLowerCase() === 'nh avalanche' ? 'nh avalanche 2013 elite' : name.toLowerCase();
+    const matches = s.games.filter(
       (fixture) =>
-        fixture.startsAt === game.startsAt &&
-        fixture.opponent.toLowerCase() === game.crossbar?.opponent.toLowerCase() &&
+        fixture.date === game.date &&
+        (game.startsAt === null || fixture.startsAt === game.startsAt) &&
+        opponent(fixture.opponent) === opponent(game.crossbar!.opponent) &&
         (fixture.side === 'home' ? game.homeTeamId : game.awayTeamId) === 'st-louis-knights',
     );
+    return matches.length !== 1;
   });
   const additions: Game[] = s.games.map((g) => ({
     id: g.id,

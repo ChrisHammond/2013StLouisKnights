@@ -64,12 +64,12 @@ export const centralDate = (date: Date) =>
     month: '2-digit',
     day: '2-digit',
   }).format(date);
-export function centralInstant(date: string, hour: number, minute: number): string {
+export function centralInstant(date: string, hour: number, minute: number, timeZone = 'America/Chicago'): string {
   const wall = Date.parse(`${date}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00Z`);
   let instant = wall;
   for (let i = 0; i < 3; i++) {
     const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Chicago',
+      timeZone,
       timeZoneName: 'longOffset',
     }).formatToParts(new Date(instant));
     const offset = parts.find((p) => p.type === 'timeZoneName')!.value.match(/GMT([+-])(\d{2}):(\d{2})/);

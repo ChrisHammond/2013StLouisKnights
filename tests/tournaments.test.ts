@@ -53,3 +53,11 @@ test('Florida confirmed pool games use Eastern time and leave playoff assignment
   assert.equal(fixtures.filter(g => g.round !== 'Pool').length, 4);
   assert.equal(games.filter(g=>g.id.startsWith('ccm-world-')).length, store.games.length);
 });
+
+test('Florida source fixtures replace verified Crossbar alias and TBD-time copies only',()=>{
+  const {fixtures,...schedule}=florida;
+  const copies:Game[]=schedule.games.map(g=>({id:'crossbar-'+g.id,date:g.date,startsAt:g.opponent==='Texas Tigers'?null:g.startsAt,homeTeamId:g.side==='home'?'st-louis-knights':'crossbar-opponent',awayTeamId:g.side==='away'?'st-louis-knights':'crossbar-opponent',gameNumber:'',venue:g.venue,kind:'tournament',status:'scheduled',crossbar:{opponent:g.opponent==='NH Avalanche 2013 Elite'?'NH Avalanche':g.opponent,label:'Tournament',placeholder:true}}));
+  const merged=mergeTournament(copies,schedule);
+  assert.equal(merged.length,3);
+  assert.ok(merged.every(g=>g.id.startsWith('ccm-florida-')));
+});
