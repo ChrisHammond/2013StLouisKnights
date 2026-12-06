@@ -1252,6 +1252,32 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952453?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-06T04:32:03.064Z"
+    },
+    {
+      "gameId": "2952472",
+      "status": "final",
+      "awayTeamId": "winnetka-warriors",
+      "homeTeamId": "highland-park-falcons",
+      "awayScore": 5,
+      "homeScore": 6,
+      "awayShots": 28,
+      "homeShots": 46,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952472?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-06T20:13:08.058Z"
+    },
+    {
+      "gameId": "2952484",
+      "status": "final",
+      "awayTeamId": "northern-express",
+      "homeTeamId": "naperville-sabres",
+      "awayScore": 4,
+      "homeScore": 1,
+      "awayShots": 37,
+      "homeShots": 23,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952484?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-06T20:13:08.058Z"
     }
   ]
 }
