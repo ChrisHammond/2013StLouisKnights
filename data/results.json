@@ -1213,6 +1213,45 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2951874?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-06T00:26:32.181Z"
+    },
+    {
+      "gameId": "2952451",
+      "status": "final",
+      "awayTeamId": "naperville-sabres",
+      "homeTeamId": "chicago-blues",
+      "awayScore": 6,
+      "homeScore": 0,
+      "awayShots": 26,
+      "homeShots": 13,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952451?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-06T04:32:03.064Z"
+    },
+    {
+      "gameId": "2952457",
+      "status": "final",
+      "awayTeamId": "winnetka-warriors",
+      "homeTeamId": "lake-county-vipers",
+      "awayScore": 5,
+      "homeScore": 3,
+      "awayShots": 45,
+      "homeShots": 23,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952457?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-06T04:32:03.064Z"
+    },
+    {
+      "gameId": "2952453",
+      "status": "final",
+      "awayTeamId": "highland-park-falcons",
+      "homeTeamId": "northern-express",
+      "awayScore": 1,
+      "homeScore": 4,
+      "awayShots": 14,
+      "homeShots": 34,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952453?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-06T04:32:03.064Z"
     }
   ]
 }
