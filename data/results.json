@@ -1330,6 +1330,32 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952502?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-07T03:49:40.531Z"
+    },
+    {
+      "gameId": "ccm-florida-2026-3",
+      "status": "final",
+      "awayTeamId": "tournament-opponent",
+      "homeTeamId": "st-louis-knights",
+      "awayScore": 4,
+      "homeScore": 2,
+      "awayShots": null,
+      "homeShots": null,
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/a6e25512-0612-485c-b7af-68d5ba6a5210/show",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-11T21:37:37.000Z"
+    },
+    {
+      "gameId": "ccm-florida-2026-4",
+      "status": "final",
+      "awayTeamId": "st-louis-knights",
+      "homeTeamId": "tournament-opponent",
+      "awayScore": 4,
+      "homeScore": 2,
+      "awayShots": null,
+      "homeShots": null,
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/5f793d51-70a2-436b-b870-dea1c5085df2/show",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-11T21:37:37.000Z"
     }
   ]
 }
