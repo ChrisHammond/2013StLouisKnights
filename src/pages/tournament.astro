@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import florida from '../../data/florida-tournament.json';
 import ratings from '../../data/florida-ratings.json';
 import { results } from '../lib/results';
+import { photos } from '../lib/photos';
 const score = (g: (typeof florida.fixtures)[number]) => {
   const result = results.get(`ccm-florida-2026-${g.number}`);
   if (result?.status === 'final') return { home: result.homeScore, away: result.awayScore };
@@ -24,7 +25,7 @@ const day = (date: string) => new Intl.DateTimeFormat('en-US', {weekday:'short',
   <nav class="tournament-links" aria-label="Tournament sections"><a href="#knights-schedule">Knights games</a><a href="#bracket">Playoffs</a><a href="#division-schedule">Full division</a><a href="#rink">Rink & directions</a><a href={`${base}/standings?division=1064`}>Official standings ↗</a></nav>
   <section class="tournament-section" id="knights-schedule">
     <span class="eyebrow">POOL PLAY & PLAYOFFS</span><h2>Knights schedule</h2><p>All times below are local <strong>Eastern Standard Time (EST)</strong>, one hour ahead of St. Louis.</p>
-    <div class="fixture-grid">{knights.map(g => <article class="panel fixture"><span class="eyebrow">{day(g.date)} · GAME {g.number}</span><h3>{score(g) ? `${score(g)?.home}–${score(g)?.away} Final` : <>{time(g)} <small>EST</small></>}</h3><p class="opponent">{g.home === 'St. Louis Knights' ? 'vs.' : 'at'} {g.home === 'St. Louis Knights' ? g.away : g.home}</p><p>Knights listed as {g.home === 'St. Louis Knights' ? 'home' : 'visitor'}<br/>Ellenton · {g.rink} rink</p><a href={g.sourceUrl}>Official game details ↗</a></article>)}</div>
+    <div class="fixture-grid">{knights.map(g => <article class="panel fixture"><span class="eyebrow">{day(g.date)} · GAME {g.number}</span><h3>{score(g) ? `${score(g)?.home}–${score(g)?.away} Final` : <>{time(g)} <small>EST</small></>}</h3><p class="opponent">{g.home === 'St. Louis Knights' ? 'vs.' : 'at'} {g.home === 'St. Louis Knights' ? g.away : g.home}</p><p>Knights listed as {g.home === 'St. Louis Knights' ? 'home' : 'visitor'}<br/>Ellenton · {g.rink} rink</p><a href={g.sourceUrl}>Official game details ↗</a>{photos.galleries.filter(photo => photo.gameId === `ccm-florida-2026-${g.number}`).map(photo => <p><a href={photo.url}>Photos · RainbowMarks ↗</a></p>)}</article>)}</div>
   </section>
   <section class="panel tournament-panel" id="bracket"><span class="eyebrow">AFTER POOL PLAY</span><h2>2013 Ribcor playoffs</h2><p>The Knights face Wilmette Jr Trevians in the championship Sunday at 9:45 AM EST.</p>
     <div class="playoff-grid">{florida.fixtures.filter(g => g.round !== 'Pool').map(g => <article class="playoff"><span class="eyebrow">{g.round} · GAME {g.number}</span><h3>{g.home} vs. {g.away}</h3><p>{score(g) && <><strong>{score(g)?.home}–{score(g)?.away} Final</strong><br/></>}{day(g.date)} · {time(g)} EST<br/>Ellenton · {g.rink}</p><a href={g.sourceUrl}>Official game ↗</a></article>)}</div>

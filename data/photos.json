@@ -1,8 +1,14 @@
 {
   "collectionUrl": "https://photos.rainbowmarks.com/2026/Hockey/2013-St-Louis-Knights",
   "photographer": "RainbowMarks Photography",
-  "verifiedAt": "2026-11-29",
+  "verifiedAt": "2026-12-12",
   "galleries": [
+    {
+      "title": "Knights vs. Hampton Roads Whalers",
+      "date": "2026-12-11",
+      "gameId": "ccm-florida-2026-4",
+      "url": "https://photos.rainbowmarks.com/2026/Hockey/2013-St-Louis-Knights/December/Vs-Hampton-Roads-Whalers-12-11-2026"
+    },
     {
       "title": "Knights vs. Santa Clarita Flyers",
       "date": "2026-11-06",
