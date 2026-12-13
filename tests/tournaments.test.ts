@@ -41,15 +41,16 @@ test('confirmed games replace matching day blocks but retain an unassigned Sunda
   assert.throws(() => tournamentSchema.parse(invalid));
 });
 import florida from '../data/florida-tournament.json';
-test('Florida confirmed pool games use Eastern time and leave playoff assignments unassigned', () => {
+test('Florida confirmed pool and playoff games use Eastern time', () => {
   const { fixtures, ...schedule } = florida;
   const games = mergeTournament(mergeTournament([], store), schedule);
   const pool = games.filter(g => g.id.startsWith('ccm-florida-'));
-  assert.equal(pool.length, 3);
+  assert.equal(pool.length, 5);
   assert.equal(pool[0].startsAt, '2026-12-11T13:15:00.000Z');
   assert.equal(pool[0].homeTeamId, 'st-louis-knights');
   assert.equal(pool[1].awayTeamId, 'st-louis-knights');
   assert.equal(pool[2].startsAt, '2026-12-12T17:30:00.000Z');
+  assert.equal(pool[4].startsAt, '2026-12-13T14:45:00.000Z');
   assert.equal(fixtures.filter(g => g.round !== 'Pool').length, 4);
   assert.equal(games.filter(g=>g.id.startsWith('ccm-world-')).length, store.games.length);
 });
@@ -58,6 +59,6 @@ test('Florida source fixtures replace verified Crossbar alias and TBD-time copie
   const {fixtures,...schedule}=florida;
   const copies:Game[]=schedule.games.map(g=>({id:'crossbar-'+g.id,date:g.date,startsAt:g.opponent==='Texas Tigers'?null:g.startsAt,homeTeamId:g.side==='home'?'st-louis-knights':'crossbar-opponent',awayTeamId:g.side==='away'?'st-louis-knights':'crossbar-opponent',gameNumber:'',venue:g.venue,kind:'tournament',status:'scheduled',crossbar:{opponent:g.opponent==='NH Avalanche 2013 Elite'?'NH Avalanche':g.opponent,label:'Tournament',placeholder:true}}));
   const merged=mergeTournament(copies,schedule);
-  assert.equal(merged.length,3);
+  assert.equal(merged.length,schedule.games.length);
   assert.ok(merged.every(g=>g.id.startsWith('ccm-florida-')));
 });
