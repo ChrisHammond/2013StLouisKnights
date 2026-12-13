@@ -1,8 +1,14 @@
 {
   "collectionUrl": "https://photos.rainbowmarks.com/2026/Hockey/2013-St-Louis-Knights",
   "photographer": "RainbowMarks Photography",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "galleries": [
+    {
+      "title": "Knights vs. Texas Tigers",
+      "date": "2026-12-12",
+      "gameId": "ccm-florida-2026-7",
+      "url": "https://photos.rainbowmarks.com/2026/Hockey/2013-St-Louis-Knights/December/Vs-Texas-Tigers-12-12-2026"
+    },
     {
       "title": "Knights vs. NH Avalanche 2013 Elite",
       "date": "2026-12-11",
