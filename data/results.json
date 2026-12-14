@@ -1382,6 +1382,98 @@
       "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/1e507be1-d27c-48f9-a745-3719a04ff08d/show",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-13T01:52:23.019Z"
+    },
+    {
+      "gameId": "2952514",
+      "status": "final",
+      "awayTeamId": "st-louis-sting",
+      "homeTeamId": "highland-park-falcons",
+      "awayScore": 1,
+      "homeScore": 5,
+      "awayShots": 41,
+      "homeShots": 31,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952514?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "2952540",
+      "status": "final",
+      "overtime": true,
+      "awayTeamId": "highland-park-falcons",
+      "homeTeamId": "winnetka-warriors",
+      "awayScore": 2,
+      "homeScore": 3,
+      "awayShots": 0,
+      "homeShots": 0,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952540?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "2952544",
+      "status": "final",
+      "awayTeamId": "vernon-hills-ice-dogs",
+      "homeTeamId": "northwest-chargers",
+      "awayScore": 7,
+      "homeScore": 0,
+      "awayShots": 18,
+      "homeShots": 13,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952544?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "2952564",
+      "status": "final",
+      "awayTeamId": "st-louis-sting",
+      "homeTeamId": "chicago-blues",
+      "awayScore": 4,
+      "homeScore": 1,
+      "awayShots": 30,
+      "homeShots": 20,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952564?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "2952590",
+      "status": "final",
+      "awayTeamId": "chicago-blues",
+      "homeTeamId": "northwest-chargers",
+      "awayScore": 2,
+      "homeScore": 4,
+      "awayShots": 20,
+      "homeShots": 29,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952590?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "2952580",
+      "status": "final",
+      "awayTeamId": "chicago-hawks",
+      "homeTeamId": "highland-park-falcons",
+      "awayScore": 2,
+      "homeScore": 1,
+      "awayShots": 18,
+      "homeShots": 18,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952580?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "2952611",
+      "status": "final",
+      "awayTeamId": "vernon-hills-ice-dogs",
+      "homeTeamId": "winnetka-warriors",
+      "awayScore": 5,
+      "homeScore": 0,
+      "awayShots": 0,
+      "homeShots": 0,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952611?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-14T18:15:53.477Z"
     }
   ]
 }
