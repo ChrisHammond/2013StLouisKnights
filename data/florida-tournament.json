@@ -186,6 +186,7 @@
     },
     {
       "number": "13",
+      "finalScore": { "home": 0, "away": 3 },
       "date": "2026-12-13",
       "time": "09:45",
       "home": "Wilmette Jr Trevians",

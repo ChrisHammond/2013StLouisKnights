@@ -1474,6 +1474,19 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952611?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-14T18:15:53.477Z"
+    },
+    {
+      "gameId": "ccm-florida-2026-13",
+      "status": "final",
+      "awayTeamId": "st-louis-knights",
+      "homeTeamId": "tournament-opponent",
+      "awayScore": 3,
+      "homeScore": 0,
+      "awayShots": null,
+      "homeShots": null,
+      "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/84084877-2060-4ef5-ab70-1027fbe1aecb/show",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-17T06:26:04.159Z"
     }
   ]
 }
