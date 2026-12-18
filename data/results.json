@@ -1487,6 +1487,32 @@
       "sourceUrl": "https://my.200x85.com/tournaments/23e2eaf0-69ba-4fc0-b786-07e345b3a8f0/games/84084877-2060-4ef5-ab70-1027fbe1aecb/show",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-17T06:26:04.159Z"
+    },
+    {
+      "gameId": "2951532",
+      "status": "final",
+      "awayTeamId": "wilmette-jr-trevians",
+      "homeTeamId": "winnetka-warriors",
+      "awayScore": 5,
+      "homeScore": 1,
+      "awayShots": 0,
+      "homeShots": 0,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2951532?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-18T12:03:03.069Z"
+    },
+    {
+      "gameId": "2953040",
+      "status": "final",
+      "awayTeamId": "vernon-hills-ice-dogs",
+      "homeTeamId": "chicago-blues",
+      "awayScore": 5,
+      "homeScore": 0,
+      "awayShots": 32,
+      "homeShots": 19,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2953040?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-18T12:03:03.069Z"
     }
   ]
 }

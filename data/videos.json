@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-22",
+  "verifiedAt": "2026-12-18",
   "videos": [
     {
       "title": "Knights vs. St. Louis Sting · BNC Qualifier · Part 1",
@@ -186,6 +186,42 @@
       "date": "2026-11-22",
       "gameId": "2952339",
       "videoId": "gd72tuserS8"
+    },
+    {
+      "title": "Knights vs. NH Avalanche · CCM Florida · Part 1",
+      "date": "2026-12-11",
+      "gameId": "ccm-florida-2026-3",
+      "videoId": "uQ-tOMJa7yQ"
+    },
+    {
+      "title": "Knights vs. NH Avalanche · CCM Florida · Part 2",
+      "date": "2026-12-11",
+      "gameId": "ccm-florida-2026-3",
+      "videoId": "EyrIvrNcd8g"
+    },
+    {
+      "title": "Knights vs. Hampton Roads Whalers · CCM Florida",
+      "date": "2026-12-11",
+      "gameId": "ccm-florida-2026-4",
+      "videoId": "uD5Cc7lVVnU"
+    },
+    {
+      "title": "Knights vs. Texas Tigers · CCM Florida",
+      "date": "2026-12-12",
+      "gameId": "ccm-florida-2026-7",
+      "videoId": "4XT8XTVWHio"
+    },
+    {
+      "title": "Knights vs. NH Avalanche · CCM Florida playoffs",
+      "date": "2026-12-12",
+      "gameId": "ccm-florida-2026-11",
+      "videoId": "UbdC_HsB4Ow"
+    },
+    {
+      "title": "Knights vs. Wilmette · CCM Florida championship",
+      "date": "2026-12-13",
+      "gameId": "ccm-florida-2026-13",
+      "videoId": "SB6ZZo4oO9U"
     }
   ]
 }
