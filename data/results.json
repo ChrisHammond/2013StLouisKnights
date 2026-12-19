@@ -1592,6 +1592,19 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952649?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-19T21:01:07.450Z"
+    },
+    {
+      "gameId": "2952663",
+      "status": "final",
+      "awayTeamId": "st-louis-sting",
+      "homeTeamId": "chicago-blues",
+      "awayScore": 8,
+      "homeScore": 2,
+      "awayShots": 36,
+      "homeShots": 23,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952663?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-19T23:31:40.442Z"
     }
   ]
 }
