@@ -1513,6 +1513,46 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2953040?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-18T12:03:03.069Z"
+    },
+    {
+      "gameId": "2952628",
+      "status": "final",
+      "overtime": true,
+      "awayTeamId": "wilmette-jr-trevians",
+      "homeTeamId": "chicago-hawks",
+      "awayScore": 2,
+      "homeScore": 3,
+      "awayShots": 18,
+      "homeShots": 22,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952628?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-19T03:21:50.486Z"
+    },
+    {
+      "gameId": "2952517",
+      "status": "final",
+      "awayTeamId": "st-louis-sting",
+      "homeTeamId": "winnetka-warriors",
+      "awayScore": 7,
+      "homeScore": 2,
+      "awayShots": 34,
+      "homeShots": 22,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952517?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-19T03:21:50.486Z"
+    },
+    {
+      "gameId": "2952270",
+      "status": "in-progress",
+      "awayTeamId": "naperville-sabres",
+      "homeTeamId": "vernon-hills-ice-dogs",
+      "awayScore": 1,
+      "homeScore": 1,
+      "awayShots": 6,
+      "homeShots": 8,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952270?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-19T03:21:50.486Z"
     }
   ]
 }
