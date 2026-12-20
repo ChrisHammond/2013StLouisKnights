@@ -1645,6 +1645,19 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952673?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-20T17:01:04.651Z"
+    },
+    {
+      "gameId": "2952690",
+      "status": "final",
+      "awayTeamId": "st-louis-sting",
+      "homeTeamId": "naperville-sabres",
+      "awayScore": 1,
+      "homeScore": 3,
+      "awayShots": 37,
+      "homeShots": 38,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952690?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-20T20:01:11.575Z"
     }
   ]
 }
