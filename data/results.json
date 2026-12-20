@@ -1605,6 +1605,33 @@
       "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952663?tab=box-score",
       "sourcePublishedAt": null,
       "observedAt": "2026-12-19T23:31:40.442Z"
+    },
+    {
+      "gameId": "2952662",
+      "status": "final",
+      "awayTeamId": "st-louis-sting",
+      "homeTeamId": "naperville-sabres",
+      "awayScore": 3,
+      "homeScore": 2,
+      "awayShots": 38,
+      "homeShots": 32,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952662?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-20T06:01:21.112Z"
+    },
+    {
+      "gameId": "2952664",
+      "status": "final",
+      "awayTeamId": "northern-express",
+      "homeTeamId": "st-louis-eagles",
+      "awayScore": 4,
+      "homeScore": 5,
+      "awayShots": 24,
+      "homeShots": 20,
+      "sourceUrl": "https://gamesheetstats.com/seasons/15220/games/2952664?tab=box-score",
+      "sourcePublishedAt": null,
+      "observedAt": "2026-12-20T06:01:21.112Z",
+      "overtime": true
     }
   ]
 }
