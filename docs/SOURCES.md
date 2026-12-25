@@ -69,3 +69,5 @@ Automated collection remains unconnected. GameSheet HTTP access is challenged, a
 ## First ratings observation — September 30, 2026
 
 Captured all 13 numeric ratings from the current CSDHL division page. MHR identifies this as Week 1 in its [release announcement](https://myhockeyrankings.com/news?b=4475), dated September 30. Exact publication time is not supplied and remains null, separately from collection time. The division page does not provide ranks; all rank fields remain null. This is the first observation, so there are no weekly deltas or earlier history. Unattended feed configuration remains pending.
+
+December 25: Week 13 division ratings verified from the public MHR 2026-27 CSDHL 13U AA page. The official MHR social release post dated December 23 links news?b=4523; its text is publicly indexed at https://www.livequote.org/author?bsky_handle=myhockeyrankings.bsky.social . Exact publication time remains null. All 13 values retain source ordering and attribution; collection time is separate.
